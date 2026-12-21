@@ -43,3 +43,5 @@ details[open] summary::after{content:"− collapse"}
 footer{padding:2rem 0 3rem;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:1.5rem;font:500 .9rem var(--mono)}
 @media(max-width:40rem){.parts{columns:1}summary{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.sub{font:500 .9rem var(--mono);margin:1.5rem 0 .75rem;color:var(--acc)}
