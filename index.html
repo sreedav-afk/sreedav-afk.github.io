@@ -1,117 +1,47 @@
-<!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sai Sreemayi Davuluri | Electronic Systems Engineering Technology</title>
-<meta name="description" content="Portfolio of embedded systems, controls, sensing, and power systems projects.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-</head><body>
-<div class="wrap">
-<nav><a href="#projects">projects</a><a href="#experience">experience</a><a href="#skills">skills</a><a href="#contact">contact</a></nav>
-<header class="hero">
-<h1>Sai Sreemayi Davuluri</h1>
-<p>Electronic Systems Engineering Technology student at Texas A&amp;M. I build embedded controllers, sensing hardware, and power-system models, and I test each one step by step on the bench.</p>
-<div class="meta"><span>Texas A&amp;M University</span><span>B.S. Honors, expected May 2028</span><span>GPA 3.63</span><span>Minor: Electrical Engineering</span></div>
-<svg class="trace" viewBox="0 0 400 46" role="img" aria-label="PWM waveform"><path d="M0 40H20V6H60V40H100V6H120V40H160V6H220V40H260V6H280V40H320V6H380V40H400"/></svg>
-</header>
+:root{--bg:#eef1f4;--panel:#fff;--ink:#11202e;--mute:#53636f;--line:#cfd7de;--acc:#1f4fd8;--ok:#0f7b4f;--warn:#a65a00;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg) linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 32px;color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--acc)}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;gap:1.5rem;padding:1rem 0;font:500 .9rem var(--mono)}nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--acc)}
+.hero{padding:3.5rem 0 2.5rem}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:1;letter-spacing:-.03em;margin:0 0 1rem;font-weight:700}
+.hero p{max-width:40rem;font-size:1.15rem;color:var(--mute);margin:0 0 1.25rem}
+.trace{display:block;width:100%;max-width:34rem;height:46px;margin:1.5rem 0 0}
+.trace path{fill:none;stroke:var(--acc);stroke-width:2.5}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem}
+.meta span,.tags span{font:500 .78rem var(--mono);border:1px solid var(--line);background:var(--panel);padding:.2rem .6rem;border-radius:3px}
+section{padding:2.5rem 0}
+h2{font-size:1.6rem;letter-spacing:-.02em;margin:0 0 1.25rem;padding-bottom:.5rem;border-bottom:2px solid var(--ink)}
+.bar{display:flex;justify-content:space-between;align-items:end;gap:1rem}
+button{font:500 .85rem var(--mono);background:var(--ink);color:#fff;border:0;padding:.5rem .9rem;border-radius:3px;cursor:pointer;margin-bottom:1.25rem}
+details.proj{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);margin-bottom:1rem;border-radius:3px}
+details.proj[data-s=wip]{border-left-color:var(--warn)}
+summary{list-style:none;cursor:pointer;padding:1.1rem 1.25rem;display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem}
+summary::-webkit-details-marker{display:none}
+summary h3{margin:0;font-size:1.25rem}
+summary .st{font:500 .78rem var(--mono);color:var(--ok);align-self:center}
+details[data-s=wip] .st{color:var(--warn)}
+summary p{grid-column:1/-1;margin:0;color:var(--mute)}
+summary .tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+summary::after{content:"+ details";grid-column:1/-1;font:500 .8rem var(--mono);color:var(--acc)}
+details[open] summary::after{content:"− collapse"}
+.body{padding:0 1.25rem 1.5rem;display:grid;gap:1.1rem;border-top:1px solid var(--line);padding-top:1.25rem}
+.body h4{margin:0 0 .3rem;font-size:.95rem}
+.body p,.body ul{margin:0;max-width:44rem}.body ul{padding-left:1.1rem}
+.flow{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font:500 .8rem var(--mono)}
+.flow span{border:1.5px solid var(--ink);padding:.35rem .6rem;border-radius:3px;background:#f7f9fb}
+.flow span+span::before{content:"→";position:absolute;margin-left:-1.15rem;color:var(--acc)}
+.flow span+span{margin-left:1.1rem;position:relative}
+.parts{columns:2;gap:2rem}.parts li{break-inside:avoid}
+.shot{margin:0;border:1px dashed var(--mute);min-height:3rem;display:flex;flex-direction:column;gap:.3rem;padding:.5rem}
+.shot img{max-width:100%;height:auto}.shot.empty img{display:none}
+.shot figcaption{font:.78rem var(--mono);color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.card{background:var(--panel);border:1px solid var(--line);padding:1rem 1.25rem;border-radius:3px}
+.card h3{margin:0 0 .25rem;font-size:1.05rem}.card small{font:.78rem var(--mono);color:var(--mute)}.card ul{margin:.5rem 0 0;padding-left:1.1rem}
+footer{padding:2rem 0 3rem;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:1.5rem;font:500 .9rem var(--mono)}
+@media(max-width:40rem){.parts{columns:1}summary{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-<section id="projects">
-<div class="bar"><h2 style="flex:1">Projects</h2><button id="all" type="button">Expand all</button></div>
-
-<details class="proj"><summary><h3>Automated Thermostat</h3><span class="st">completed · May–Aug 2026</span>
-<p>An ESP32 reads a temperature sensor and switches heating and cooling relays at programmed thresholds.</p>
-<span class="tags"><span>ESP32</span><span>Temperature sensor</span><span>Relays</span><span>Arduino IDE</span></span></summary>
-<div class="body">
-<div><h4>Overview and objective</h4><p>Automate heating and cooling from a measured temperature, with no manual switching. Built and tested on hardware first, then checked against the control logic.</p></div>
-<div><h4>Hardware and software</h4><ul class="parts">
-<li>ESP32 development board</li><li>DS18B20 digital temperature sensor <!-- VERIFY part --></li><li>2-channel 5 V relay module (heat, cool) <!-- VERIFY part --></li><li>4.7 kΩ pull-up resistor, breadboard, jumper wires</li><li>Digital multimeter</li><li>Arduino IDE (C/C++) <!-- VERIFY language --></li></ul></div>
-<div><h4>System architecture</h4><div class="flow"><span>Temp sensor</span><span>ESP32 threshold logic</span><span>Relay module</span><span>Heating / cooling output</span></div></div>
-<div><h4>Implementation</h4><p>Firmware samples the sensor on a fixed interval and compares each reading to a low and a high setpoint. Below the low setpoint it energizes the heat relay, above the high setpoint it energizes the cool relay, and between them both stay off. Relay outputs are driven from ESP32 GPIO pins.</p></div>
-<div><h4>Testing and troubleshooting</h4><ul><li>Checked supply rails and sensor wiring with a multimeter before powering the ESP32.</li><li>Printed raw readings over serial and compared them to a reference thermometer.</li><li>Tested each relay alone by forcing the GPIO high and measuring coil current and contact continuity.</li><li>Warmed and cooled the sensor to cross each threshold, confirming the correct relay switched.</li></ul></div>
-<div><h4>Results and limitations</h4><p>Heating and cooling switch automatically at the programmed thresholds. There is no hysteresis yet, so the relay can chatter when the temperature sits near a setpoint. Adding a deadband is the next improvement.</p></div>
-<figure class="shot"><img src="images/thermostat.jpg" alt="Automated thermostat build" onerror="this.parentNode.classList.add('empty')"><figcaption>Add photo: images/thermostat.jpg</figcaption></figure>
-</div></details>
-
-<details class="proj"><summary><h3>Extreme Heat Grid Stress Predictor (transformer monitor)</h3><span class="st">completed · Aug–Dec 2026</span>
-<p>A 12-person IEEE × Aggie Data Science Club project. I led the team as project manager and hardware lead, building a sensing node that estimates transformer thermal stress.</p>
-<span class="tags"><span>ESP32</span><span>INA219</span><span>MOSFET</span><span>Python</span><span>IEEE C57.91</span></span></summary>
-<div class="body">
-<div><h4>Overview and objective</h4><p>Measure temperature and current on a transformer prototype and turn those readings into thermal-aging estimates under extreme heat and heavy loading.</p></div>
-<div><h4>Hardware and software</h4><ul class="parts">
-<li>ESP32 board (Arduino framework)</li><li>INA219 current and voltage sensor (I²C)</li><li>N-channel logic-level MOSFET load switch <!-- VERIFY part --></li><li>DS18B20 temperature sensors <!-- VERIFY part --></li><li>Resistive test load, breadboard, multimeter</li><li>Python with NumPy and pandas</li></ul></div>
-<div><h4>System architecture</h4><div class="flow"><span>Temp + INA219</span><span>ESP32</span><span>Serial / Wi-Fi data</span><span>Python thermal model</span><span>Aging estimate</span></div></div>
-<div><h4>Implementation</h4><p>The ESP32 reads temperature and current and sends each sample in a shared schema. I standardized field names, units, and transmission rules so the hardware and data-science teams could integrate without rework. The Python side applies the IEEE C57.91 thermal model to estimate temperature trends and insulation aging. The MOSFET switches the test load to create loading steps.</p></div>
-<div><h4>Testing and troubleshooting</h4><ul><li>Verified INA219 readings against multimeter voltage and current at several load levels.</li><li>Tested the MOSFET gate drive alone before connecting the load.</li><li>Checked schema, units, and timestamps end to end before running the model.</li></ul></div>
-<div><h4>Results and limitations</h4><p>The pipeline runs from sensor to aging estimate on a bench-scale prototype. It does not use a real transformer, and calibration is limited to bench conditions.</p></div>
-<figure class="shot"><img src="images/transformer-monitor.jpg" alt="Transformer monitor prototype" onerror="this.parentNode.classList.add('empty')"><figcaption>Add photo: images/transformer-monitor.jpg</figcaption></figure>
-</div></details>
-
-<details class="proj"><summary><h3>STM32 PWM Stepper Motor Controller</h3><span class="st">completed · Jan–May 2026</span>
-<p>Register-level C on an STM32 Nucleo drives a bipolar stepper with PWM and open-loop step sequencing.</p>
-<span class="tags"><span>STM32 Nucleo</span><span>C</span><span>Keil</span><span>PWM</span><span>GPIO</span></span></summary>
-<div class="body">
-<div><h4>Overview and objective</h4><p>Control a bipolar stepper's speed and direction from switch inputs without using vendor libraries.</p></div>
-<div><h4>Hardware and software</h4><ul class="parts">
-<li>STM32 Nucleo board (F4 series) <!-- VERIFY model --></li><li>Bipolar stepper motor</li><li>Dual H-bridge driver module <!-- VERIFY part --></li><li>Two switches, external supply, multimeter, oscilloscope <!-- VERIFY scope --></li><li>Keil µVision, C</li></ul></div>
-<div><h4>System architecture</h4><div class="flow"><span>Switches</span><span>GPIO inputs</span><span>Timer PWM + step sequence</span><span>H-bridge</span><span>Stepper</span></div></div>
-<div><h4>Implementation</h4><p>Timers and GPIO are configured by writing the RCC, GPIO, and timer registers directly. The step table advances the coil pattern in open loop, and the switches set speed and direction.</p></div>
-<div><h4>Testing and troubleshooting</h4><ul><li>Confirmed each GPIO output alone before attaching the driver.</li><li>Checked PWM frequency and duty cycle, then step timing, before connecting the motor.</li><li>Measured coil current and fixed coil order when the motor stalled or reversed.</li></ul></div>
-<div><h4>Results and limitations</h4><p>Timing and motor behavior were validated on physical hardware. Open-loop control has no position feedback, so missed steps go undetected.</p></div>
-<figure class="shot"><img src="images/stm32-motor.jpg" alt="STM32 stepper controller" onerror="this.parentNode.classList.add('empty')"><figcaption>Add photo: images/stm32-motor.jpg</figcaption></figure>
-</div></details>
-
-<details class="proj"><summary><h3>Power Grid Simulation and Capacity Tools</h3><span class="st">completed · 2026</span>
-<p>Python tools that turn EIA-860 generator data into PowerWorld planning cases and capacity charts.</p>
-<span class="tags"><span>Python</span><span>PowerWorld</span><span>EIA-860</span><span>Gaussian Mixture Model</span></span></summary>
-<div class="body">
-<div><h4>Overview and objective</h4><p>Build 2026–2035 transmission planning cases from public generator data and visualize capacity trends for research reports.</p></div>
-<div><h4>Hardware and software</h4><p>No hardware. Python, PowerWorld, CaseBuilder, scikit-learn, Matplotlib, Tkinter.</p></div>
-<div><h4>System architecture</h4><div class="flow"><span>EIA-860 data</span><span>Python cleaning + GMM</span><span>CaseBuilder extension</span><span>PowerWorld .pwb cases</span></div></div>
-<div><h4>Implementation</h4><p>I extended CaseBuilder to generate 36,000+ generator models. A Gaussian Mixture Model fills in missing minimum-load and power-factor values for proposed generators, and year-based filtering applies retirements and additions. I also wrote a copper-plate economic dispatch model, a capacity-by-year chart GUI, and a generator timelapse video.</p></div>
-<div><h4>Testing and troubleshooting</h4><p>Outputs were checked against EIA-860 source data and PowerWorld solver diagnostics for power-flow convergence, geographic accuracy, and data fidelity.</p></div>
-<div><h4>Results and limitations</h4><p>The Gaussian Mixture Model reached a 0.96 silhouette score. Imputed values are estimates, and the dispatch model ignores transmission limits.</p></div>
-</div></details>
-
-<details class="proj"><summary><h3>ESP32 LED Controller and Desktop GUI</h3><span class="st">completed</span>
-<p>A Tkinter control panel sends text commands over USB to an ESP32 that switches three LEDs.</p>
-<span class="tags"><span>ESP32</span><span>MicroPython</span><span>Python</span><span>USB serial</span></span></summary>
-<div class="body">
-<div><h4>Overview and objective</h4><p>Control hardware from a desktop window with simple, readable commands.</p></div>
-<div><h4>Hardware and software</h4><ul class="parts">
-<li>ESP32 board, USB cable</li><li>Green LED on GPIO27</li><li>Yellow LED on GPIO33</li><li>Red LED on GPIO32</li><li>Current-limiting resistors <!-- VERIFY value --></li><li>MicroPython; Python with Tkinter and pySerial</li></ul></div>
-<div><h4>System architecture</h4><div class="flow"><span>Tkinter GUI</span><span>USB serial, 115200 baud</span><span>MicroPython command parser</span><span>GPIO to LEDs</span></div></div>
-<div><h4>Implementation</h4><p>Each button sends a line such as "1 on" or "all off". The ESP32 parses it, drives the pin, and replies with a status message. It also accepts "toggle" and returns errors for invalid input.</p></div>
-<div><h4>Testing and troubleshooting</h4><ul><li>Typed commands in a serial terminal before the GUI existed.</li><li>Tested each LED alone, then "all on" and "all off".</li><li>Added a connection-error dialog for a wrong COM port, and an all-LEDs-off safe state on any exception.</li></ul></div>
-<div><h4>Results and limitations</h4><p>All three LEDs respond reliably from the GUI. The link is wired USB only and the COM port is set in code.</p></div>
-</div></details>
-
-<details class="proj" data-s="wip"><summary><h3>Shell Eco-marathon Powertrain</h3><span class="st">in progress · Aug 2026–present</span>
-<p>Powertrain subteam member working on motor and drivetrain integration for a high-efficiency competition vehicle.</p>
-<span class="tags"><span>Motors</span><span>Drivetrain</span><span>Efficiency tuning</span></span></summary>
-<div class="body">
-<div><h4>Overview and objective</h4><p>Maximize distance per unit of energy for a student-built vehicle competing in Shell Eco-marathon.</p></div>
-<div><h4>Implementation</h4><p>I work on motor and drivetrain integration, then test and tune the propulsion system for efficiency and reliability on track.</p></div>
-<div><h4>Results and limitations</h4><p>Work is ongoing, so results will be added after testing.</p></div>
-</div></details>
-<script>document.getElementById('all').onclick=function(){var d=document.querySelectorAll('details.proj'),o=this.dataset.o!=='1';d.forEach(function(x){x.open=o});this.dataset.o=o?'1':'0';this.textContent=o?'Collapse all':'Expand all'}</script>
-</section>
-
-<section id="experience"><h2>Experience and programs</h2>
-<div class="grid">
-<div class="card"><h3>Student Researcher, A&amp;M REU</h3><small>Texas A&amp;M ECE Energy &amp; Power Group · Jan 2026–present</small><ul><li>Power system analysis research with Dr. Jonathan Snodgrass</li><li>Analyze EIA-860 data and build Python pipelines for DOE and national laboratory reports</li></ul></div>
-<div class="card"><h3>Cloud and Data Engineer Intern</h3><small>Nubes Opus · May–Aug 2024</small><ul><li>Wrote an AWS Lambda federal-holiday checker for an AI application</li><li>Co-developed a full-stack app with AWS Amplify</li></ul></div>
-<div class="card"><h3>IEEE at Texas A&amp;M</h3><small>Secretary, Dec 2026–present</small><ul><li>Oversee the projects committee and chapter documentation</li><li>Previously Executive Officer for 30 officers in a 1,000+ member chapter</li></ul></div>
-<div class="card"><h3>Accepted programs</h3><small>Texas A&amp;M</small><ul><li>Zachry Leadership Program (ZLP), one of 32 participants</li><li>EDGE</li></ul></div>
-</div></section>
-
-<section id="skills"><h2>Skills and coursework labs</h2>
-<div class="grid">
-<div class="card"><h3>Embedded and hardware</h3><div class="tags" style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem"><span>STM32</span><span>ESP32</span><span>Register-level GPIO and timers</span><span>PWM motor control</span><span>Sensors and relays</span><span>FPGAs</span><span>Multimeter testing</span></div></div>
-<div class="card"><h3>Software</h3><div class="tags" style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem"><span>C</span><span>Python</span><span>Keil</span><span>Multisim</span><span>PowerWorld</span><span>AWS Lambda, Amplify</span></div></div>
-<div class="card"><h3>Circuit analysis labs (ESET 210)</h3><p>Ohm's law, series and parallel networks, KVL and KCL, dividers, superposition, Thévenin equivalents, and maximum power transfer, checked with a DMM and Multisim or PSpice.</p></div>
-<div class="card"><h3>Digital electronics labs (ESET 219)</h3><p>Quartus schematic capture on a DE10 FPGA: K-map logic, decoders, encoders, adders, comparators, and state machines.</p></div>
-</div></section>
-
-<footer id="contact"><span>sreedav@tamu.edu</span><a href="https://github.com/sreedav-afk">GitHub</a><a href="https://www.linkedin.com/in/sreemayi-davuluri/">LinkedIn</a></footer>
-</div></body></html>
+.sub{font:500 .9rem var(--mono);margin:1.5rem 0 .75rem;color:var(--acc)}
