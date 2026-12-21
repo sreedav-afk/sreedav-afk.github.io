@@ -1,186 +1,117 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sree Davuluri — Engineering Portfolio</title>
-  <script src="https://tailwindcss.com"></script>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sai Sreemayi Davuluri | Electronic Systems Engineering Technology</title>
+<meta name="description" content="Portfolio of embedded systems, controls, sensing, and power systems projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<div class="wrap">
+<nav><a href="#projects">projects</a><a href="#experience">experience</a><a href="#skills">skills</a><a href="#contact">contact</a></nav>
+<header class="hero">
+<h1>Sai Sreemayi Davuluri</h1>
+<p>Electronic Systems Engineering Technology student at Texas A&amp;M. I build embedded controllers, sensing hardware, and power-system models, and I test each one step by step on the bench.</p>
+<div class="meta"><span>Texas A&amp;M University</span><span>B.S. Honors, expected May 2028</span><span>GPA 3.63</span><span>Minor: Electrical Engineering</span></div>
+<svg class="trace" viewBox="0 0 400 46" role="img" aria-label="PWM waveform"><path d="M0 40H20V6H60V40H100V6H120V40H160V6H220V40H260V6H280V40H320V6H380V40H400"/></svg>
+</header>
 
-  <style>
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-  </style>
-</head>
-<body class="bg-slate-50 text-slate-900 antialiased selection:bg-slate-900 selection:text-white">
+<section id="projects">
+<div class="bar"><h2 style="flex:1">Projects</h2><button id="all" type="button">Expand all</button></div>
 
-  <!-- Navigation -->
-  <header class="sticky top-0 z-10 border-b border-slate-200/80 bg-slate-50/80 backdrop-blur-md">
-    <div class="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
-      <a href="#" class="text-sm font-semibold tracking-tight text-slate-900">
-        Sree Davuluri
-      </a>
-      <nav class="flex items-center gap-6 text-sm text-slate-600">
-        <a href="#projects" class="transition hover:text-slate-900">Projects</a>
-        <a href="#skills" class="transition hover:text-slate-900">Skills</a>
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="transition hover:text-slate-900">GitHub</a>
-      </nav>
-    </div>
-  </header>
+<details class="proj"><summary><h3>Automated Thermostat</h3><span class="st">completed · May–Aug 2026</span>
+<p>An ESP32 reads a temperature sensor and switches heating and cooling relays at programmed thresholds.</p>
+<span class="tags"><span>ESP32</span><span>Temperature sensor</span><span>Relays</span><span>Arduino IDE</span></span></summary>
+<div class="body">
+<div><h4>Overview and objective</h4><p>Automate heating and cooling from a measured temperature, with no manual switching. Built and tested on hardware first, then checked against the control logic.</p></div>
+<div><h4>Hardware and software</h4><ul class="parts">
+<li>ESP32 development board</li><li>DS18B20 digital temperature sensor <!-- VERIFY part --></li><li>2-channel 5 V relay module (heat, cool) <!-- VERIFY part --></li><li>4.7 kΩ pull-up resistor, breadboard, jumper wires</li><li>Digital multimeter</li><li>Arduino IDE (C/C++) <!-- VERIFY language --></li></ul></div>
+<div><h4>System architecture</h4><div class="flow"><span>Temp sensor</span><span>ESP32 threshold logic</span><span>Relay module</span><span>Heating / cooling output</span></div></div>
+<div><h4>Implementation</h4><p>Firmware samples the sensor on a fixed interval and compares each reading to a low and a high setpoint. Below the low setpoint it energizes the heat relay, above the high setpoint it energizes the cool relay, and between them both stay off. Relay outputs are driven from ESP32 GPIO pins.</p></div>
+<div><h4>Testing and troubleshooting</h4><ul><li>Checked supply rails and sensor wiring with a multimeter before powering the ESP32.</li><li>Printed raw readings over serial and compared them to a reference thermometer.</li><li>Tested each relay alone by forcing the GPIO high and measuring coil current and contact continuity.</li><li>Warmed and cooled the sensor to cross each threshold, confirming the correct relay switched.</li></ul></div>
+<div><h4>Results and limitations</h4><p>Heating and cooling switch automatically at the programmed thresholds. There is no hysteresis yet, so the relay can chatter when the temperature sits near a setpoint. Adding a deadband is the next improvement.</p></div>
+<figure class="shot"><img src="images/thermostat.jpg" alt="Automated thermostat build" onerror="this.parentNode.classList.add('empty')"><figcaption>Add photo: images/thermostat.jpg</figcaption></figure>
+</div></details>
 
-  <main class="mx-auto max-w-4xl px-6">
+<details class="proj"><summary><h3>Extreme Heat Grid Stress Predictor (transformer monitor)</h3><span class="st">completed · Aug–Dec 2026</span>
+<p>A 12-person IEEE × Aggie Data Science Club project. I led the team as project manager and hardware lead, building a sensing node that estimates transformer thermal stress.</p>
+<span class="tags"><span>ESP32</span><span>INA219</span><span>MOSFET</span><span>Python</span><span>IEEE C57.91</span></span></summary>
+<div class="body">
+<div><h4>Overview and objective</h4><p>Measure temperature and current on a transformer prototype and turn those readings into thermal-aging estimates under extreme heat and heavy loading.</p></div>
+<div><h4>Hardware and software</h4><ul class="parts">
+<li>ESP32 board (Arduino framework)</li><li>INA219 current and voltage sensor (I²C)</li><li>N-channel logic-level MOSFET load switch <!-- VERIFY part --></li><li>DS18B20 temperature sensors <!-- VERIFY part --></li><li>Resistive test load, breadboard, multimeter</li><li>Python with NumPy and pandas</li></ul></div>
+<div><h4>System architecture</h4><div class="flow"><span>Temp + INA219</span><span>ESP32</span><span>Serial / Wi-Fi data</span><span>Python thermal model</span><span>Aging estimate</span></div></div>
+<div><h4>Implementation</h4><p>The ESP32 reads temperature and current and sends each sample in a shared schema. I standardized field names, units, and transmission rules so the hardware and data-science teams could integrate without rework. The Python side applies the IEEE C57.91 thermal model to estimate temperature trends and insulation aging. The MOSFET switches the test load to create loading steps.</p></div>
+<div><h4>Testing and troubleshooting</h4><ul><li>Verified INA219 readings against multimeter voltage and current at several load levels.</li><li>Tested the MOSFET gate drive alone before connecting the load.</li><li>Checked schema, units, and timestamps end to end before running the model.</li></ul></div>
+<div><h4>Results and limitations</h4><p>The pipeline runs from sensor to aging estimate on a bench-scale prototype. It does not use a real transformer, and calibration is limited to bench conditions.</p></div>
+<figure class="shot"><img src="images/transformer-monitor.jpg" alt="Transformer monitor prototype" onerror="this.parentNode.classList.add('empty')"><figcaption>Add photo: images/transformer-monitor.jpg</figcaption></figure>
+</div></details>
 
-    <!-- Hero Section -->
-    <section class="py-20 sm:py-28">
-      <p class="mb-3 text-sm font-medium text-slate-500">Portfolio</p>
-      <h1 class="max-w-2xl text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.15]">
-        Building embedded systems, simulations, and practical software tools.
-      </h1>
-      <p class="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-        Hi, I'm Sree. Explore my recent work spanning microcontroller firmware, power grid modeling, data evaluation, and developer utilities.
-      </p>
-      <div class="mt-8 flex flex-wrap items-center gap-4">
-        <a href="#projects" class="rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800">
-          View Projects
-        </a>
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:border-slate-400 hover:text-slate-900">
-          Source Code
-        </a>
-      </div>
-    </section>
+<details class="proj"><summary><h3>STM32 PWM Stepper Motor Controller</h3><span class="st">completed · Jan–May 2026</span>
+<p>Register-level C on an STM32 Nucleo drives a bipolar stepper with PWM and open-loop step sequencing.</p>
+<span class="tags"><span>STM32 Nucleo</span><span>C</span><span>Keil</span><span>PWM</span><span>GPIO</span></span></summary>
+<div class="body">
+<div><h4>Overview and objective</h4><p>Control a bipolar stepper's speed and direction from switch inputs without using vendor libraries.</p></div>
+<div><h4>Hardware and software</h4><ul class="parts">
+<li>STM32 Nucleo board (F4 series) <!-- VERIFY model --></li><li>Bipolar stepper motor</li><li>Dual H-bridge driver module <!-- VERIFY part --></li><li>Two switches, external supply, multimeter, oscilloscope <!-- VERIFY scope --></li><li>Keil µVision, C</li></ul></div>
+<div><h4>System architecture</h4><div class="flow"><span>Switches</span><span>GPIO inputs</span><span>Timer PWM + step sequence</span><span>H-bridge</span><span>Stepper</span></div></div>
+<div><h4>Implementation</h4><p>Timers and GPIO are configured by writing the RCC, GPIO, and timer registers directly. The step table advances the coil pattern in open loop, and the switches set speed and direction.</p></div>
+<div><h4>Testing and troubleshooting</h4><ul><li>Confirmed each GPIO output alone before attaching the driver.</li><li>Checked PWM frequency and duty cycle, then step timing, before connecting the motor.</li><li>Measured coil current and fixed coil order when the motor stalled or reversed.</li></ul></div>
+<div><h4>Results and limitations</h4><p>Timing and motor behavior were validated on physical hardware. Open-loop control has no position feedback, so missed steps go undetected.</p></div>
+<figure class="shot"><img src="images/stm32-motor.jpg" alt="STM32 stepper controller" onerror="this.parentNode.classList.add('empty')"><figcaption>Add photo: images/stm32-motor.jpg</figcaption></figure>
+</div></details>
 
-    <!-- Projects Section -->
-    <section id="projects" class="border-t border-slate-200 py-16 sm:py-20">
-      <div class="mb-10 flex items-baseline justify-between">
-        <h2 class="text-xl font-semibold tracking-tight text-slate-900">Selected Projects</h2>
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-slate-500 transition hover:text-slate-900">
-          Browse all folders &rarr;
-        </a>
-      </div>
+<details class="proj"><summary><h3>Power Grid Simulation and Capacity Tools</h3><span class="st">completed · 2026</span>
+<p>Python tools that turn EIA-860 generator data into PowerWorld planning cases and capacity charts.</p>
+<span class="tags"><span>Python</span><span>PowerWorld</span><span>EIA-860</span><span>Gaussian Mixture Model</span></span></summary>
+<div class="body">
+<div><h4>Overview and objective</h4><p>Build 2026–2035 transmission planning cases from public generator data and visualize capacity trends for research reports.</p></div>
+<div><h4>Hardware and software</h4><p>No hardware. Python, PowerWorld, CaseBuilder, scikit-learn, Matplotlib, Tkinter.</p></div>
+<div><h4>System architecture</h4><div class="flow"><span>EIA-860 data</span><span>Python cleaning + GMM</span><span>CaseBuilder extension</span><span>PowerWorld .pwb cases</span></div></div>
+<div><h4>Implementation</h4><p>I extended CaseBuilder to generate 36,000+ generator models. A Gaussian Mixture Model fills in missing minimum-load and power-factor values for proposed generators, and year-based filtering applies retirements and additions. I also wrote a copper-plate economic dispatch model, a capacity-by-year chart GUI, and a generator timelapse video.</p></div>
+<div><h4>Testing and troubleshooting</h4><p>Outputs were checked against EIA-860 source data and PowerWorld solver diagnostics for power-flow convergence, geographic accuracy, and data fidelity.</p></div>
+<div><h4>Results and limitations</h4><p>The Gaussian Mixture Model reached a 0.96 silhouette score. Imputed values are estimates, and the dispatch model ignores transmission limits.</p></div>
+</div></details>
 
-      <div class="grid gap-6 sm:grid-cols-2">
+<details class="proj"><summary><h3>ESP32 LED Controller and Desktop GUI</h3><span class="st">completed</span>
+<p>A Tkinter control panel sends text commands over USB to an ESP32 that switches three LEDs.</p>
+<span class="tags"><span>ESP32</span><span>MicroPython</span><span>Python</span><span>USB serial</span></span></summary>
+<div class="body">
+<div><h4>Overview and objective</h4><p>Control hardware from a desktop window with simple, readable commands.</p></div>
+<div><h4>Hardware and software</h4><ul class="parts">
+<li>ESP32 board, USB cable</li><li>Green LED on GPIO27</li><li>Yellow LED on GPIO33</li><li>Red LED on GPIO32</li><li>Current-limiting resistors <!-- VERIFY value --></li><li>MicroPython; Python with Tkinter and pySerial</li></ul></div>
+<div><h4>System architecture</h4><div class="flow"><span>Tkinter GUI</span><span>USB serial, 115200 baud</span><span>MicroPython command parser</span><span>GPIO to LEDs</span></div></div>
+<div><h4>Implementation</h4><p>Each button sends a line such as "1 on" or "all off". The ESP32 parses it, drives the pin, and replies with a status message. It also accepts "toggle" and returns errors for invalid input.</p></div>
+<div><h4>Testing and troubleshooting</h4><ul><li>Typed commands in a serial terminal before the GUI existed.</li><li>Tested each LED alone, then "all on" and "all off".</li><li>Added a connection-error dialog for a wrong COM port, and an all-LEDs-off safe state on any exception.</li></ul></div>
+<div><h4>Results and limitations</h4><p>All three LEDs respond reliably from the GUI. The link is wired USB only and the COM port is set in code.</p></div>
+</div></details>
 
-        <!-- Project 1: ESP32 LED Controller -->
-        <article class="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 transition hover:border-slate-300 hover:shadow-sm">
-          <div>
-            <div class="mb-3 flex items-center justify-between">
-              <span class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">Embedded Systems</span>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-slate-400 transition group-hover:text-slate-900">
-                GitHub &nearr;
-              </a>
-            </div>
-            <h3 class="text-lg font-semibold text-slate-900">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="focus:outline-none">
-                ESP32 LED Controller
-              </a>
-            </h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600">
-              Firmware and control logic for addressable LED hardware built on the ESP32 microcontroller platform.
-            </p>
-          </div>
-          <div class="mt-6 flex flex-wrap gap-2 text-xs text-slate-500">
-            <span>C++ / C</span>
-            <span>&bull;</span>
-            <span>ESP32</span>
-            <span>&bull;</span>
-            <span>Hardware Control</span>
-          </div>
-        </article>
+<details class="proj" data-s="wip"><summary><h3>Shell Eco-marathon Powertrain</h3><span class="st">in progress · Aug 2026–present</span>
+<p>Powertrain subteam member working on motor and drivetrain integration for a high-efficiency competition vehicle.</p>
+<span class="tags"><span>Motors</span><span>Drivetrain</span><span>Efficiency tuning</span></span></summary>
+<div class="body">
+<div><h4>Overview and objective</h4><p>Maximize distance per unit of energy for a student-built vehicle competing in Shell Eco-marathon.</p></div>
+<div><h4>Implementation</h4><p>I work on motor and drivetrain integration, then test and tune the propulsion system for efficiency and reliability on track.</p></div>
+<div><h4>Results and limitations</h4><p>Work is ongoing, so results will be added after testing.</p></div>
+</div></details>
+<script>document.getElementById('all').onclick=function(){var d=document.querySelectorAll('details.proj'),o=this.dataset.o!=='1';d.forEach(function(x){x.open=o});this.dataset.o=o?'1':'0';this.textContent=o?'Collapse all':'Expand all'}</script>
+</section>
 
-        <!-- Project 2: Power Grid Simulation -->
-        <article class="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 transition hover:border-slate-300 hover:shadow-sm">
-          <div>
-            <div class="mb-3 flex items-center justify-between">
-              <span class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">Modeling &amp; Simulation</span>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-slate-400 transition group-hover:text-slate-900">
-                GitHub &nearr;
-              </a>
-            </div>
-            <h3 class="text-lg font-semibold text-slate-900">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="focus:outline-none">
-                Power Grid Simulation
-              </a>
-            </h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600">
-              Computational modeling of electrical power distribution, load dynamics, and grid stability behavior.
-            </p>
-          </div>
-          <div class="mt-6 flex flex-wrap gap-2 text-xs text-slate-500">
-            <span>Python</span>
-            <span>&bull;</span>
-            <span>Power Systems</span>
-            <span>&bull;</span>
-            <span>Simulation</span>
-          </div>
-        </article>
+<section id="experience"><h2>Experience and programs</h2>
+<div class="grid">
+<div class="card"><h3>Student Researcher, A&amp;M REU</h3><small>Texas A&amp;M ECE Energy &amp; Power Group · Jan 2026–present</small><ul><li>Power system analysis research with Dr. Jonathan Snodgrass</li><li>Analyze EIA-860 data and build Python pipelines for DOE and national laboratory reports</li></ul></div>
+<div class="card"><h3>Cloud and Data Engineer Intern</h3><small>Nubes Opus · May–Aug 2024</small><ul><li>Wrote an AWS Lambda federal-holiday checker for an AI application</li><li>Co-developed a full-stack app with AWS Amplify</li></ul></div>
+<div class="card"><h3>IEEE at Texas A&amp;M</h3><small>Secretary, Dec 2026–present</small><ul><li>Oversee the projects committee and chapter documentation</li><li>Previously Executive Officer for 30 officers in a 1,000+ member chapter</li></ul></div>
+<div class="card"><h3>Accepted programs</h3><small>Texas A&amp;M</small><ul><li>Zachry Leadership Program (ZLP), one of 32 participants</li><li>EDGE</li></ul></div>
+</div></section>
 
-        <!-- Project 3: Drug Evaluation -->
-        <article class="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 transition hover:border-slate-300 hover:shadow-sm">
-          <div>
-            <div class="mb-3 flex items-center justify-between">
-              <span class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">Data &amp; Analysis</span>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-slate-400 transition group-hover:text-slate-900">
-                GitHub &nearr;
-              </a>
-            </div>
-            <h3 class="text-lg font-semibold text-slate-900">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="focus:outline-none">
-                Drug Evaluation
-              </a>
-            </h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600">
-              Quantitative analysis and evaluation pipeline for pharmaceutical metrics, efficacy, and dataset comparisons.
-            </p>
-          </div>
-          <div class="mt-6 flex flex-wrap gap-2 text-xs text-slate-500">
-            <span>Python</span>
-            <span>&bull;</span>
-            <span>Statistical Analysis</span>
-            <span>&bull;</span>
-            <span>Modeling</span>
-          </div>
-        </article>
+<section id="skills"><h2>Skills and coursework labs</h2>
+<div class="grid">
+<div class="card"><h3>Embedded and hardware</h3><div class="tags" style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem"><span>STM32</span><span>ESP32</span><span>Register-level GPIO and timers</span><span>PWM motor control</span><span>Sensors and relays</span><span>FPGAs</span><span>Multimeter testing</span></div></div>
+<div class="card"><h3>Software</h3><div class="tags" style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem"><span>C</span><span>Python</span><span>Keil</span><span>Multisim</span><span>PowerWorld</span><span>AWS Lambda, Amplify</span></div></div>
+<div class="card"><h3>Circuit analysis labs (ESET 210)</h3><p>Ohm's law, series and parallel networks, KVL and KCL, dividers, superposition, Thévenin equivalents, and maximum power transfer, checked with a DMM and Multisim or PSpice.</p></div>
+<div class="card"><h3>Digital electronics labs (ESET 219)</h3><p>Quartus schematic capture on a DE10 FPGA: K-map logic, decoders, encoders, adders, comparators, and state machines.</p></div>
+</div></section>
 
-        <!-- Project 4: Utilities -->
-        <article class="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 transition hover:border-slate-300 hover:shadow-sm">
-          <div>
-            <div class="mb-3 flex items-center justify-between">
-              <span class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">Tools &amp; Scripts</span>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-slate-400 transition group-hover:text-slate-900">
-                GitHub &nearr;
-              </a>
-            </div>
-            <h3 class="text-lg font-semibold text-slate-900">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="focus:outline-none">
-                Utilities
-              </a>
-            </h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600">
-              A collection of reusable scripts, automation helpers, and general-purpose engineering utilities.
-            </p>
-          </div>
-          <div class="mt-6 flex flex-wrap gap-2 text-xs text-slate-500">
-            <span>Python</span>
-            <span>&bull;</span>
-            <span>Automation</span>
-            <span>&bull;</span>
-            <span>Scripting</span>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="border-t border-slate-200 py-16 sm:py-20">
-      <h2 class="mb-8 text-xl font-semibold tracking-tight text-slate-900">Technical Focus</h2>
-      <div class="grid gap-8 sm:grid-cols-3">
-        <div>
-          <h3 class="text-sm font-semibold text-slate-900">Languages</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-600">Python, C/C++, HTML/CSS, JavaScript</p>
-        </div>
-        <div>
-          <h3 class="text-sm font-semibold text-slate-900">Hardware &amp; Embedded</h3>
+<footer id="contact"><span>sreedav@tamu.edu</span><a href="https://github.com/sreedav-afk">GitHub</a><a href="https://www.linkedin.com/in/sreemayi-davuluri/">LinkedIn</a></footer>
+</div></body></html>
