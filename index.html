@@ -1,47 +1,220 @@
-:root{--bg:#eef1f4;--panel:#fff;--ink:#11202e;--mute:#53636f;--line:#cfd7de;--acc:#1f4fd8;--ok:#0f7b4f;--warn:#a65a00;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg) linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 32px;color:var(--ink);font:16px/1.6 var(--sans)}
-a{color:var(--acc)}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
-nav{display:flex;gap:1.5rem;padding:1rem 0;font:500 .9rem var(--mono)}nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--acc)}
-.hero{padding:3.5rem 0 2.5rem}
-.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:1;letter-spacing:-.03em;margin:0 0 1rem;font-weight:700}
-.hero p{max-width:40rem;font-size:1.15rem;color:var(--mute);margin:0 0 1.25rem}
-.trace{display:block;width:100%;max-width:34rem;height:46px;margin:1.5rem 0 0}
-.trace path{fill:none;stroke:var(--acc);stroke-width:2.5}
-.meta{display:flex;flex-wrap:wrap;gap:.5rem}
-.meta span,.tags span{font:500 .78rem var(--mono);border:1px solid var(--line);background:var(--panel);padding:.2rem .6rem;border-radius:3px}
-section{padding:2.5rem 0}
-h2{font-size:1.6rem;letter-spacing:-.02em;margin:0 0 1.25rem;padding-bottom:.5rem;border-bottom:2px solid var(--ink)}
-.bar{display:flex;justify-content:space-between;align-items:end;gap:1rem}
-button{font:500 .85rem var(--mono);background:var(--ink);color:#fff;border:0;padding:.5rem .9rem;border-radius:3px;cursor:pointer;margin-bottom:1.25rem}
-details.proj{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);margin-bottom:1rem;border-radius:3px}
-details.proj[data-s=wip]{border-left-color:var(--warn)}
-summary{list-style:none;cursor:pointer;padding:1.1rem 1.25rem;display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem}
-summary::-webkit-details-marker{display:none}
-summary h3{margin:0;font-size:1.25rem}
-summary .st{font:500 .78rem var(--mono);color:var(--ok);align-self:center}
-details[data-s=wip] .st{color:var(--warn)}
-summary p{grid-column:1/-1;margin:0;color:var(--mute)}
-summary .tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
-summary::after{content:"+ details";grid-column:1/-1;font:500 .8rem var(--mono);color:var(--acc)}
-details[open] summary::after{content:"− collapse"}
-.body{padding:0 1.25rem 1.5rem;display:grid;gap:1.1rem;border-top:1px solid var(--line);padding-top:1.25rem}
-.body h4{margin:0 0 .3rem;font-size:.95rem}
-.body p,.body ul{margin:0;max-width:44rem}.body ul{padding-left:1.1rem}
-.flow{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font:500 .8rem var(--mono)}
-.flow span{border:1.5px solid var(--ink);padding:.35rem .6rem;border-radius:3px;background:#f7f9fb}
-.flow span+span::before{content:"→";position:absolute;margin-left:-1.15rem;color:var(--acc)}
-.flow span+span{margin-left:1.1rem;position:relative}
-.parts{columns:2;gap:2rem}.parts li{break-inside:avoid}
-.shot{margin:0;border:1px dashed var(--mute);min-height:3rem;display:flex;flex-direction:column;gap:.3rem;padding:.5rem}
-.shot img{max-width:100%;height:auto}.shot.empty img{display:none}
-.shot figcaption{font:.78rem var(--mono);color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
-.card{background:var(--panel);border:1px solid var(--line);padding:1rem 1.25rem;border-radius:3px}
-.card h3{margin:0 0 .25rem;font-size:1.05rem}.card small{font:.78rem var(--mono);color:var(--mute)}.card ul{margin:.5rem 0 0;padding-left:1.1rem}
-footer{padding:2rem 0 3rem;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:1.5rem;font:500 .9rem var(--mono)}
-@media(max-width:40rem){.parts{columns:1}summary{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sai Sreemayi Davuluri | Electronic Systems Engineering Technology</title>
+<meta name="description" content="Portfolio of embedded systems, controls, sensing, and power systems projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<div class="wrap">
+<nav><a href="#projects">projects</a><a href="#coursework">coursework</a><a href="#experience">experience</a><a href="#skills">skills</a><a href="#contact">contact</a></nav>
+<header class="hero">
+<h1>Sai Sreemayi Davuluri</h1>
+<p>Electronic Systems Engineering Technology student at Texas A&amp;M. I build embedded controllers, sensing hardware, and power-system models, and I test each one step by step on the bench.</p>
+<div class="meta"><span>Texas A&amp;M University</span><span>B.S. Honors, expected May 2028</span><span>GPA 3.63</span><span>Minor: Electrical Engineering</span></div>
+<svg class="trace" viewBox="0 0 400 46" role="img" aria-label="PWM waveform"><path d="M0 40H20V6H60V40H100V6H120V40H160V6H220V40H260V6H280V40H320V6H380V40H400"/></svg>
+</header>
 
-.sub{font:500 .9rem var(--mono);margin:1.5rem 0 .75rem;color:var(--acc)}
+<section id="projects">
+<div class="bar"><h2 style="flex:1">Projects</h2><button id="all" type="button">Expand all</button></div>
+
+<details class="proj"><summary><h3>Automated Thermostat</h3><span class="st">completed · May–Aug 2026</span>
+<p>An ESP32 reads a temperature sensor and switches heating and cooling relays at programmed thresholds.</p>
+<span class="tags"><span>ESP32</span><span>Temperature sensor</span><span>Relays</span><span>Arduino IDE</span></span></summary>
+<div class="body">
+<div><h4>Overview and objective</h4><p>Automate heating and cooling from a measured temperature, with no manual switching. Built and tested on hardware first, then checked against the control logic.</p></div>
+<div><h4>Hardware and software</h4><ul class="parts">
+<li>ESP32 development board</li><li>DS18B20 digital temperature sensor <!-- VERIFY part --></li><li>2-channel 5 V relay module (heat, cool) <!-- VERIFY part --></li><li>4.7 kΩ pull-up resistor, breadboard, jumper wires</li><li>Digital multimeter</li><li>Arduino IDE (C/C++) <!-- VERIFY language --></li></ul></div>
+<div><h4>System architecture</h4><div class="flow"><span>Temp sensor</span><span>ESP32 threshold logic</span><span>Relay module</span><span>Heating / cooling output</span></div></div>
+<div><h4>Implementation</h4><p>Firmware samples the sensor on a fixed interval and compares each reading to a low and a high setpoint. Below the low setpoint it energizes the heat relay, above the high setpoint it energizes the cool relay, and between them both stay off. Relay outputs are driven from ESP32 GPIO pins.</p></div>
+<div><h4>Testing and troubleshooting</h4><ul><li>Checked supply rails and sensor wiring with a multimeter before powering the ESP32.</li><li>Printed raw readings over serial and compared them to a reference thermometer.</li><li>Tested each relay alone by forcing the GPIO high and measuring coil current and contact continuity.</li><li>Warmed and cooled the sensor to cross each threshold, confirming the correct relay switched.</li></ul></div>
+<div><h4>Results and limitations</h4><p>Heating and cooling switch automatically at the programmed thresholds. There is no hysteresis yet, so the relay can chatter when the temperature sits near a setpoint. Adding a deadband is the next improvement.</p></div>
+<figure class="shot"><img src="images/thermostat.jpg" alt="Automated thermostat build" onerror="this.parentNode.classList.add('empty')"><figcaption>Add photo: images/thermostat.jpg</figcaption></figure>
+</div></details>
+
+<details class="proj"><summary><h3>Extreme Heat Grid Stress Predictor (transformer monitor)</h3><span class="st">completed · Aug–Dec 2026</span>
+<p>A 12-person IEEE × Aggie Data Science Club project. I led the team as project manager and hardware lead, building a sensing node that estimates transformer thermal stress.</p>
+<span class="tags"><span>ESP32</span><span>INA219</span><span>MOSFET</span><span>Python</span><span>IEEE C57.91</span></span></summary>
+<div class="body">
+<div><h4>Overview and objective</h4><p>Measure temperature and current on a transformer prototype and turn those readings into thermal-aging estimates under extreme heat and heavy loading.</p></div>
+<div><h4>Hardware and software</h4><ul class="parts">
+<li>ESP32 board (Arduino framework)</li><li>INA219 current and voltage sensor (I²C)</li><li>N-channel logic-level MOSFET load switch <!-- VERIFY part --></li><li>DS18B20 temperature sensors <!-- VERIFY part --></li><li>Resistive test load, breadboard, multimeter</li><li>Python with NumPy and pandas</li></ul></div>
+<div><h4>System architecture</h4><div class="flow"><span>Temp + INA219</span><span>ESP32</span><span>Serial / Wi-Fi data</span><span>Python thermal model</span><span>Aging estimate</span></div></div>
+<div><h4>Implementation</h4><p>The ESP32 reads temperature and current and sends each sample in a shared schema. I standardized field names, units, and transmission rules so the hardware and data-science teams could integrate without rework. The Python side applies the IEEE C57.91 thermal model to estimate temperature trends and insulation aging. The MOSFET switches the test load to create loading steps.</p></div>
+<div><h4>Testing and troubleshooting</h4><ul><li>Verified INA219 readings against multimeter voltage and current at several load levels.</li><li>Tested the MOSFET gate drive alone before connecting the load.</li><li>Checked schema, units, and timestamps end to end before running the model.</li></ul></div>
+<div><h4>Results and limitations</h4><p>The pipeline runs from sensor to aging estimate on a bench-scale prototype. It does not use a real transformer, and calibration is limited to bench conditions.</p></div>
+<figure class="shot"><img src="images/transformer-monitor.jpg" alt="Transformer monitor prototype" onerror="this.parentNode.classList.add('empty')"><figcaption>Add photo: images/transformer-monitor.jpg</figcaption></figure>
+</div></details>
+
+<details class="proj"><summary><h3>STM32 PWM Stepper Motor Controller</h3><span class="st">completed · Jan–May 2026</span>
+<p>Register-level C on an STM32 Nucleo drives a bipolar stepper with PWM and open-loop step sequencing.</p>
+<span class="tags"><span>STM32 Nucleo</span><span>C</span><span>Keil</span><span>PWM</span><span>GPIO</span></span></summary>
+<div class="body">
+<div><h4>Overview and objective</h4><p>Control a bipolar stepper's speed and direction from switch inputs without using vendor libraries.</p></div>
+<div><h4>Hardware and software</h4><ul class="parts">
+<li>STM32 Nucleo board (F4 series) <!-- VERIFY model --></li><li>Bipolar stepper motor</li><li>Dual H-bridge driver module <!-- VERIFY part --></li><li>Two switches, external supply, multimeter, oscilloscope <!-- VERIFY scope --></li><li>Keil µVision, C</li></ul></div>
+<div><h4>System architecture</h4><div class="flow"><span>Switches</span><span>GPIO inputs</span><span>Timer PWM + step sequence</span><span>H-bridge</span><span>Stepper</span></div></div>
+<div><h4>Implementation</h4><p>Timers and GPIO are configured by writing the RCC, GPIO, and timer registers directly. The step table advances the coil pattern in open loop, and the switches set speed and direction.</p></div>
+<div><h4>Testing and troubleshooting</h4><ul><li>Confirmed each GPIO output alone before attaching the driver.</li><li>Checked PWM frequency and duty cycle, then step timing, before connecting the motor.</li><li>Measured coil current and fixed coil order when the motor stalled or reversed.</li></ul></div>
+<div><h4>Results and limitations</h4><p>Timing and motor behavior were validated on physical hardware. Open-loop control has no position feedback, so missed steps go undetected.</p></div>
+<figure class="shot"><img src="images/stm32-motor.jpg" alt="STM32 stepper controller" onerror="this.parentNode.classList.add('empty')"><figcaption>Add photo: images/stm32-motor.jpg</figcaption></figure>
+</div></details>
+
+<details class="proj"><summary><h3>Power Grid Simulation and Capacity Tools</h3><span class="st">completed · 2026</span>
+<p>Python tools that turn EIA-860 generator data into PowerWorld planning cases and capacity charts.</p>
+<span class="tags"><span>Python</span><span>PowerWorld</span><span>EIA-860</span><span>Gaussian Mixture Model</span></span></summary>
+<div class="body">
+<div><h4>Overview and objective</h4><p>Build 2026–2035 transmission planning cases from public generator data and visualize capacity trends for research reports.</p></div>
+<div><h4>Hardware and software</h4><p>No hardware. Python, PowerWorld, CaseBuilder, scikit-learn, Matplotlib, Tkinter.</p></div>
+<div><h4>System architecture</h4><div class="flow"><span>EIA-860 data</span><span>Python cleaning + GMM</span><span>CaseBuilder extension</span><span>PowerWorld .pwb cases</span></div></div>
+<div><h4>Implementation</h4><p>I extended CaseBuilder to generate 36,000+ generator models. A Gaussian Mixture Model fills in missing minimum-load and power-factor values for proposed generators, and year-based filtering applies retirements and additions. I also wrote a copper-plate economic dispatch model, a capacity-by-year chart GUI, and a generator timelapse video.</p></div>
+<div><h4>Testing and troubleshooting</h4><p>Outputs were checked against EIA-860 source data and PowerWorld solver diagnostics for power-flow convergence, geographic accuracy, and data fidelity.</p></div>
+<div><h4>Results and limitations</h4><p>The Gaussian Mixture Model reached a 0.96 silhouette score. Imputed values are estimates, and the dispatch model ignores transmission limits.</p></div>
+</div></details>
+
+<details class="proj"><summary><h3>ESP32 LED Controller and Desktop GUI</h3><span class="st">completed</span>
+<p>A Tkinter control panel sends text commands over USB to an ESP32 that switches three LEDs.</p>
+<span class="tags"><span>ESP32</span><span>MicroPython</span><span>Python</span><span>USB serial</span></span></summary>
+<div class="body">
+<div><h4>Overview and objective</h4><p>Control hardware from a desktop window with simple, readable commands.</p></div>
+<div><h4>Hardware and software</h4><ul class="parts">
+<li>ESP32 board, USB cable</li><li>Green LED on GPIO27</li><li>Yellow LED on GPIO33</li><li>Red LED on GPIO32</li><li>Current-limiting resistors <!-- VERIFY value --></li><li>MicroPython; Python with Tkinter and pySerial</li></ul></div>
+<div><h4>System architecture</h4><div class="flow"><span>Tkinter GUI</span><span>USB serial, 115200 baud</span><span>MicroPython command parser</span><span>GPIO to LEDs</span></div></div>
+<div><h4>Implementation</h4><p>Each button sends a line such as "1 on" or "all off". The ESP32 parses it, drives the pin, and replies with a status message. It also accepts "toggle" and returns errors for invalid input.</p></div>
+<div><h4>Testing and troubleshooting</h4><ul><li>Typed commands in a serial terminal before the GUI existed.</li><li>Tested each LED alone, then "all on" and "all off".</li><li>Added a connection-error dialog for a wrong COM port, and an all-LEDs-off safe state on any exception.</li></ul></div>
+<div><h4>Results and limitations</h4><p>All three LEDs respond reliably from the GUI. The link is wired USB only and the COM port is set in code.</p></div>
+</div></details>
+
+<details class="proj"><summary><h3>ENTROPY Thermal Load-Shedding Simulator</h3><span class="st">completed</span>
+<p>A Python simulator of a pole-mount transformer during a heat wave. It sheds household loads in three stages as the winding hot-spot temperature climbs.</p>
+<span class="tags"><span>Python</span><span>Tkinter</span><span>IEEE C57.91-style model</span><span>Optional ESP32 link</span></span></summary>
+<div class="body">
+<div><h4>Overview and objective</h4><p>Show how the transformer monitor's shedding logic behaves under rising load and ambient heat, so the staged thresholds can be demonstrated without a real transformer.</p></div>
+<div><h4>Hardware and software</h4><ul class="parts"><li>Python 3 with Tkinter (no other packages needed)</li><li>Optional: pySerial to mirror the stages to an ESP32</li><li>Optional: green LED on GPIO26, yellow on GPIO27, red on GPIO32</li></ul></div>
+<div><h4>System architecture</h4><div class="flow"><span>Household loads</span><span>Per-unit load K</span><span>Thermal model</span><span>Hot-spot temperature</span><span>Shed stages 1–3</span></div></div>
+<div><h4>Implementation</h4><p>A 10 kVA transformer serves loads you add or remove. Top-oil rise follows a first-order lag toward a value that grows with K², and the hot-spot gradient grows with K<sup>1.6</sup>, so hot-spot temperature equals ambient plus both. Stage 1 sheds at 110 °C, stage 2 at 120 °C, and stage 3 at 130 °C. A time slider accelerates the clock because real transformers heat over hours. The model code is separate from the GUI.</p></div>
+<div><h4>Testing and troubleshooting</h4><ul><li>Stepped load up one household at a time and watched each stage trigger at its threshold.</li><li>Checked thermal lag by holding load constant and watching temperature settle.</li><li>Confirmed the simulation runs with no hardware attached, then tested the optional ESP32 link.</li></ul></div>
+<div><h4>Results and limitations</h4><p>The three stages trip in order and the thermal inertia is visible on the plot. The model is simplified and its constants are not validated against measured transformer data.</p></div>
+</div></details>
+
+<details class="proj"><summary><h3>STM32 Button-Controlled LED Patterns</h3><span class="st">completed</span>
+<p>A user button cycles an LED through off, slow blink, fast blink, and steady on, using SysTick timing so the program never blocks.</p>
+<span class="tags"><span>STM32 Nucleo</span><span>C</span><span>SysTick</span><span>Debouncing</span></span></summary>
+<div class="body">
+<div><h4>Overview and objective</h4><p>Build a non-blocking timing and input system at register level: one button, four LED patterns, and reliable single presses.</p></div>
+<div><h4>Hardware and software</h4><ul class="parts"><li>STM32 Nucleo F4-series board <!-- VERIFY model --></li><li>On-board LED on PA5</li><li>On-board user button on PC13</li><li>Keil µVision, C</li></ul></div>
+<div><h4>System architecture</h4><div class="flow"><span>PC13 button</span><span>Edge + debounce check</span><span>ledState (0–3)</span><span>Pattern update</span><span>PA5 LED</span></div><p style="margin-top:.5rem">A 1 ms SysTick interrupt increments a millisecond counter that both blocks of logic use.</p></div>
+<div><h4>Implementation</h4><p>GPIO clocks, the PA5 output mode, and the PC13 input pull-up are set by writing the RCC, MODER, and PUPDR registers directly. SysTick is loaded with 16,000 − 1 counts for a 1 ms tick at 16 MHz. The main loop reads the button, acts only on the press edge with a 50 ms debounce, and then updates the LED. Slow blink toggles every 1,000 ms and fast blink every 200 ms, both measured against the tick counter.</p></div>
+<div><h4>Testing and troubleshooting</h4><ul><li>Started with a software delay loop that blinked at 1 s and 0.2 s but froze the program during each delay.</li><li>Switched to SysTick timing so the button is still read while the LED blinks.</li><li>Tested each state change, and confirmed a held button advances the state only once.</li></ul></div>
+<div><h4>Results and limitations</h4><p>All four patterns cycle with each press and the LED never stalls the button check. The button is polled, not interrupt-driven, so very short presses between loop passes could be missed.</p></div>
+</div></details>
+
+<details class="proj" data-s="wip"><summary><h3>Shell Eco-marathon Powertrain</h3><span class="st">in progress · Aug 2026–present</span>
+<p>Powertrain subteam member working on motor and drivetrain integration for a high-efficiency competition vehicle.</p>
+<span class="tags"><span>Motors</span><span>Drivetrain</span><span>Efficiency tuning</span></span></summary>
+<div class="body">
+<div><h4>Overview and objective</h4><p>Maximize distance per unit of energy for a student-built vehicle competing in Shell Eco-marathon.</p></div>
+<div><h4>Implementation</h4><p>I work on motor and drivetrain integration, then test and tune the propulsion system for efficiency and reliability on track.</p></div>
+<div><h4>Results and limitations</h4><p>Work is ongoing, so results will be added after testing.</p></div>
+</div></details>
+<script>document.getElementById('all').onclick=function(){var d=document.querySelectorAll('details.proj'),o=this.dataset.o!=='1';d.forEach(function(x){x.open=o});this.dataset.o=o?'1':'0';this.textContent=o?'Collapse all':'Expand all'}</script>
+</section>
+
+<section id="coursework"><h2>Coursework mini projects</h2>
+<p style="max-width:44rem;margin:0 0 1.25rem;color:var(--mute)">The largest labs from my circuit analysis (ESET 210) and digital electronics (ESET 219) classes, each built, simulated, and checked on real hardware.</p>
+<h3 class="sub">ESET 210 · Circuit Analysis</h3>
+
+<details class="proj"><summary><h3>Thévenin Equivalents and Maximum Power Transfer</h3><span class="st">completed · ESET 210 Lab 11</span>
+<p>Reduced multi-resistor DC networks to Thévenin equivalents and found where a load receives the most power.</p>
+<span class="tags"><span>Thévenin</span><span>DMM</span><span>Potentiometer</span><span>Multisim</span></span></summary>
+<div class="body">
+<div><h4>Overview and objective</h4><p>Determine the Thévenin voltage and resistance of a network, rebuild it as an equivalent circuit, and show how load power changes with load resistance.</p></div>
+<div><h4>Hardware and software</h4><ul class="parts"><li>Resistors from 91 Ω to 3.3 kΩ</li><li>1 kΩ and 10 kΩ potentiometers (variable load)</li><li>Digital multimeter</li><li>DC power supply, breadboard</li><li>Multisim or PSpice</li></ul></div>
+<div><h4>System architecture</h4><div class="flow"><span>DC supply</span><span>Resistor network</span><span>Load (potentiometer)</span><span>DMM: V and I</span></div></div>
+<div><h4>Implementation</h4><p>I measured the open-circuit voltage and the equivalent resistance at the load terminals, built the Thévenin equivalent, and compared its behavior with the original network. I then varied the load resistance, measured load voltage, calculated power at each setting, and plotted power against resistance.</p></div>
+<div><h4>Testing and troubleshooting</h4><ul><li>Measured open-circuit voltage with the load removed.</li><li>Measured equivalent resistance with the source turned off.</li><li>Compared the original and equivalent circuits at several load values, then checked both against simulation.</li></ul></div>
+<div><h4>Results and limitations</h4><p>The power-versus-resistance plot peaks where load resistance matches the Thévenin resistance, as theory predicts. Resistor tolerance and meter resolution cause small differences from calculated values.</p></div>
+</div></details>
+
+<details class="proj"><summary><h3>Superposition in Multi-Source DC Circuits</h3><span class="st">completed · ESET 210 Lab 10</span>
+<p>Split a two-supply circuit into one-source-at-a-time cases and checked that the results add up to the measured whole.</p>
+<span class="tags"><span>Superposition</span><span>Two DC supplies</span><span>DMM</span></span></summary>
+<div class="body">
+<div><h4>Overview and objective</h4><p>Verify the superposition theorem by comparing branch currents and voltages with each source on alone against both sources on together.</p></div>
+<div><h4>Hardware and software</h4><ul class="parts"><li>1.2 kΩ, 2.2 kΩ, 3.3 kΩ, 4.7 kΩ, and 6.8 kΩ resistors</li><li>Two DC power supplies</li><li>Digital multimeter</li><li>Multisim or PSpice</li></ul></div>
+<div><h4>System architecture</h4><div class="flow"><span>Source 1</span><span>Shared resistor network</span><span>Source 2</span><span>Branch I and V measurements</span></div></div>
+<div><h4>Implementation</h4><p>I analyzed each source separately by deactivating the other, summed the contributions, and measured the actual circuit with both on. I also calculated resistor power and compared everything with simulation for several circuit configurations.</p></div>
+<div><h4>Testing and troubleshooting</h4><ul><li>Measured every branch with one source on, then the other, then both.</li><li>Rechecked current direction and sign when a sum disagreed with the combined reading.</li></ul></div>
+<div><h4>Results and limitations</h4><p>Summed single-source results matched the both-sources measurements within instrument tolerance. Superposition applies to voltage and current only, so power must be calculated from the totals.</p></div>
+</div></details>
+
+<details class="proj"><summary><h3>Series-Parallel DC Circuit Analysis</h3><span class="st">completed · ESET 210 Lab 8</span>
+<p>Calculated, measured, and simulated resistance, branch currents, and voltage drops in mixed series-parallel networks.</p>
+<span class="tags"><span>KVL</span><span>KCL</span><span>Dividers</span><span>DMM</span></span></summary>
+<div class="body">
+<div><h4>Overview and objective</h4><p>Apply KCL, KVL, and the voltage and current divider rules to circuits that mix series and parallel branches, then confirm each result by measurement.</p></div>
+<div><h4>Hardware and software</h4><ul class="parts"><li>1 kΩ, 2.2 kΩ, 3.3 kΩ, and 4.7 kΩ resistors</li><li>Digital multimeter</li><li>DC power supply, breadboard</li><li>Multisim or PSpice</li></ul></div>
+<div><h4>System architecture</h4><div class="flow"><span>DC supply</span><span>Series section</span><span>Parallel branches</span><span>Return path</span></div></div>
+<div><h4>Implementation</h4><p>I built several configurations, calculated total resistance and each branch current and voltage drop by hand, then measured the same quantities with the multimeter.</p></div>
+<div><h4>Testing and troubleshooting</h4><ul><li>Measured total resistance with the supply disconnected.</li><li>Checked KVL around each loop and KCL at each node.</li><li>Compared hand calculations, meter readings, and simulation.</li></ul></div>
+<div><h4>Results and limitations</h4><p>Measured values agreed with calculations and simulation within resistor tolerance. Meter loading adds small errors in high-resistance branches.</p></div>
+</div></details>
+
+<h3 class="sub">ESET 219 · Digital Electronics</h3>
+
+<details class="proj"><summary><h3>FPGA DC Motor Speed Controller</h3><span class="st">completed · ESET 219 course project</span>
+<p>A state machine, PWM generator, and frequency divider on an FPGA set a DC motor's speed in 15% steps from two buttons.</p>
+<span class="tags"><span>DE10 FPGA</span><span>Quartus</span><span>State machine</span><span>PWM</span><span>H-bridge</span></span></summary>
+<div class="body">
+<div><h4>Overview and objective</h4><p>Control motor speed with button presses. The motor starts at 0%, Key 0 adds 15%, Key 1 subtracts 15%, speed is capped at 90%, and the current speed shows on the 7-segment displays.</p></div>
+<div><h4>Hardware and software</h4><ul class="parts"><li>DE10 FPGA board (keys, 7-segment displays)</li><li>Provided H-bridge circuit</li><li>DC motor</li><li>BCD to 7-segment decoder</li><li>Quartus schematic capture and simulation</li></ul></div>
+<div><h4>System architecture</h4><div class="flow"><span>Key 0 / Key 1</span><span>State machine</span><span>PWM</span><span>H-bridge</span><span>DC motor</span></div><p style="margin-top:.5rem">The state machine also drives the BCD to 7-segment decoder, and a frequency divider supplies the PWM clock.</p></div>
+<div><h4>Implementation</h4><p>I drew a high-level state diagram first, then built the next-state logic with flip-flops. The frequency divider produces a PWM clock between 50 kHz and 100 kHz, and the PWM block turns the state into a duty cycle. Both limits are handled in the logic: Key 0 at 90% and Key 1 at 0% change nothing.</p></div>
+<div><h4>Testing and troubleshooting</h4><ul><li>Simulated the state machine alone before adding the PWM and display blocks.</li><li>Checked the divider output frequency before connecting the H-bridge.</li><li>Verified every speed step, both limits, and the display on the board.</li></ul></div>
+<div><h4>Results and limitations</h4><p>Speed steps through 0% to 90% in 15% increments with a matching display. The design assumes both keys are never pressed at once, as the specification allows.</p></div>
+</div></details>
+
+<details class="proj"><summary><h3>3-Bit Adder/Subtractor with Comparator</h3><span class="st">completed · ESET 219 Lab 5</span>
+<p>A multiplexer-controlled adder and subtractor shows its sum on a 7-segment display and compares it to a second 3-bit number.</p>
+<span class="tags"><span>74283</span><span>74157</span><span>7485</span><span>7447</span></span></summary>
+<div class="body">
+<div><h4>Overview and objective</h4><p>Combine arithmetic and comparison blocks into one circuit that adds or subtracts unsigned 3-bit numbers and reports whether the result is less than, equal to, or greater than a target.</p></div>
+<div><h4>Hardware and software</h4><ul class="parts"><li>74283 4-bit adder</li><li>74157 two-input multiplexer</li><li>7485 4-bit comparator</li><li>7447 7-segment decoder</li><li>DE10 FPGA board with switches, LEDs, and display</li><li>Quartus</li></ul></div>
+<div><h4>System architecture</h4><div class="flow"><span>A, B switches</span><span>74157 mux (B or inverted B)</span><span>74283 adder</span><span>7447 → display</span><span>7485 comparator → LEDs</span></div></div>
+<div><h4>Implementation</h4><p>The multiplexer chooses B or its complement for the adder, which gives subtraction. The sum feeds the 7-segment decoder and the comparator, whose three outputs light LEDs.</p></div>
+<div><h4>Testing and troubleshooting</h4><ul><li>Simulated five cases: 7−3 vs 4, 5+4 vs 3, 3−6 vs 1, 2+5 vs 5, and 1−7 vs 0.</li><li>Ran the same five cases on the FPGA board using switches, the display, and LEDs.</li></ul></div>
+<div><h4>Results and limitations</h4><p>Simulation and hardware agreed on all five cases. The circuit works on unsigned numbers only, so a negative result wraps around.</p></div>
+</div></details>
+
+<details class="proj"><summary><h3>Simplified Logic: NAND-Only Negator and Hex Display Decoder</h3><span class="st">completed · ESET 219 Lab 3</span>
+<p>Used K-maps to reduce two circuits: a 3-bit signed number negator built only from NAND gates, and a 0–F decoder for a 7-segment display.</p>
+<span class="tags"><span>K-maps</span><span>SOP / POS</span><span>NAND gates</span><span>7-segment</span></span></summary>
+<div class="body">
+<div><h4>Overview and objective</h4><p>Turn truth tables into the smallest correct gate-level circuits, then prove them on hardware.</p></div>
+<div><h4>Hardware and software</h4><ul class="parts"><li>DE10 FPGA board (switches, LEDs, common-anode 7-segment display)</li><li>Quartus simulation</li></ul></div>
+<div><h4>System architecture</h4><div class="flow"><span>Truth table</span><span>K-map</span><span>SOP / POS equation</span><span>Gate schematic</span><span>FPGA test</span></div></div>
+<div><h4>Implementation</h4><p>The negator flips the sign of a 3-bit signed input, with 0 staying 0 and −4 staying −4. I wrote its simplified SOP equation and built it from NAND gates only. For the decoder, segments 1, 3, and 5 use SOP and segments 0, 2, 4, and 6 use POS. Outputs are active low because the display is common anode, and all 16 symbols are distinguishable.</p></div>
+<div><h4>Testing and troubleshooting</h4><ul><li>Simulated every input combination of the negator.</li><li>Simulated the decoder for inputs 0, 5, 11, 13, and 15.</li><li>Stepped through all 16 inputs on the display, checking that no two symbols looked alike.</li></ul></div>
+<div><h4>Results and limitations</h4><p>Both circuits matched their truth tables in simulation and on the board. The simplified equations are hand-derived for these specific tables and do not generalize to other word sizes.</p></div>
+</div></details>
+</section>
+
+<section id="experience"><h2>Experience and programs</h2>
+<div class="grid">
+<div class="card"><h3>Student Researcher, A&amp;M REU</h3><small>Texas A&amp;M ECE Energy &amp; Power Group · Jan 2026–present</small><ul><li>Power system analysis research with Dr. Jonathan Snodgrass</li><li>Analyze EIA-860 data and build Python pipelines for DOE and national laboratory reports</li></ul></div>
+<div class="card"><h3>Cloud and Data Engineer Intern</h3><small>Nubes Opus · May–Aug 2024</small><ul><li>Wrote an AWS Lambda federal-holiday checker for an AI application</li><li>Co-developed a full-stack app with AWS Amplify</li></ul></div>
+<div class="card"><h3>IEEE at Texas A&amp;M</h3><small>Secretary, Dec 2026–present</small><ul><li>Oversee the projects committee and chapter documentation</li><li>Previously Executive Officer for 30 officers in a 1,000+ member chapter</li></ul></div>
+<div class="card"><h3>Accepted programs</h3><small>Texas A&amp;M</small><ul><li>Zachry Leadership Program (ZLP), one of 32 participants</li><li>EDGE</li></ul></div>
+</div></section>
+
+<section id="skills"><h2>Skills and coursework labs</h2>
+<div class="grid">
+<div class="card"><h3>Embedded and hardware</h3><div class="tags" style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem"><span>STM32</span><span>ESP32</span><span>Register-level GPIO and timers</span><span>PWM motor control</span><span>Sensors and relays</span><span>FPGAs</span><span>Multimeter testing</span></div></div>
+<div class="card"><h3>Software</h3><div class="tags" style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem"><span>C</span><span>Python</span><span>Keil</span><span>Multisim</span><span>PowerWorld</span><span>AWS Lambda, Amplify</span></div></div>
+<div class="card"><h3>Circuit analysis labs (ESET 210)</h3><p>Ohm's law, series and parallel networks, KVL and KCL, dividers, superposition, Thévenin equivalents, and maximum power transfer, checked with a DMM and Multisim or PSpice.</p></div>
+<div class="card"><h3>Digital electronics labs (ESET 219)</h3><p>Quartus schematic capture on a DE10 FPGA: K-map logic, decoders, encoders, adders, comparators, and state machines.</p></div>
+</div></section>
+
+<footer id="contact"><span>sreedav@tamu.edu</span><a href="https://github.com/sreedav-afk">GitHub</a><a href="https://www.linkedin.com/in/sreemayi-davuluri/">LinkedIn</a></footer>
+</div></body></html>
